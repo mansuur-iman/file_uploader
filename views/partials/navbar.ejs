@@ -1,0 +1,25 @@
+<nav>
+  <div class="nav-brand">
+    <a href="/" class="logo">
+      <span class="logo-icon">📁</span>
+      <span class="logo-text">FileCloud</span>
+    </a>
+  </div>
+
+  <div class="nav-links">
+    <a href="/" class="nav-item">Home</a>
+    <a href="/folders" class="nav-item">Folders</a>
+  </div>
+
+  <div class="nav-user">
+    <% if (currentUser) { %>
+      <div class="user-pill">
+        <span class="user-name">Hi, <strong><%= currentUser.username %></strong></span>
+      </div>
+      <a href="/users/logout" class="btn-logout">Logout</a>
+    <% } else { %>
+      <a href="/users/login" class="nav-item">Login</a>
+      <a href="/users/sign-up" class="btn btn-sm">Join Free</a>
+    <% } %>
+  </div>
+</nav>

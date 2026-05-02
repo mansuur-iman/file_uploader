@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title }) %>
+
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container">
+
+      <div class="card">
+        <h1><%= title %></h1>
+
+        <!-- CREATE FOLDER -->
+        <section class="section">
+          <h3>Create New Folder</h3>
+
+          <form action="/folders" method="POST" class="inline-form">
+            <input 
+              type="text" 
+              name="folderName" 
+              placeholder="Folder name" 
+              required
+            >
+            <button class="btn">Create</button>
+          </form>
+        </section>
+
+        <!-- FOLDER LIST -->
+        <section class="section">
+          <h3>Your Folders</h3>
+
+          <% if (folders && folders.length > 0) { %>
+            <ul class="folder-list">
+              <% folders.forEach((folder) => { %>
+                <li>
+                  <div class="folder-info">
+                    <a href="/folders/<%= folder.id %>">
+                      📁 <%= folder.folderName %>
+                    </a>
+
+                    <span class="meta">
+                      <%= folder.createdAt.toLocaleString() %>
+                    </span>
+                  </div>
+
+                  <form action="/folders/<%= folder.id %>/delete" method="POST">
+                    <button class="btn danger">Delete</button>
+                  </form>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="empty">No folders yet.</p>
+          <% } %>
+
+        </section>
+
+      </div>
+
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

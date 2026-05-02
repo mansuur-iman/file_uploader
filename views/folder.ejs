@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title }) %>
+
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container">
+
+      <div class="card">
+        <div class="header">
+          <h1><%= folder.folderName %></h1>
+
+          <form action="/folders" method="GET">
+            <button class="btn secondary">← Back</button>
+          </form>
+        </div>
+
+        <!-- SHARE -->
+        <section class="section">
+          <h3>Share Folder</h3>
+
+          <form action="/folders/<%= folder.id %>/share" method="POST" class="inline-form">
+            <select name="expire" required>
+              <option value="1d">1 Day</option>
+              <option value="3d">3 Days</option>
+              <option value="7d">7 Days</option>
+              <option value="24h">24 Hours</option>
+            </select>
+
+            <button class="btn">Generate Link</button>
+          </form>
+
+          <% if (query.share) { %>
+            <div class="share-box">
+              <input 
+                id="shareLink"
+                value="http://localhost:8080/share/<%= query.share %>" 
+                readonly 
+              />
+              <button 
+                class="btn"
+                type="button"
+                onclick="navigator.clipboard.writeText(document.getElementById('shareLink').value)"
+              >
+                Copy
+              </button>
+            </div>
+          <% } %>
+        </section>
+
+        <!-- RENAME -->
+        <section class="section">
+          <h3>Rename Folder</h3>
+          <form action="/folders/<%= folder.id %>/edit" method="POST" class="inline-form">
+            <input
+              type="text"
+              name="folderName"
+              value="<%= folder.folderName %>"
+              required
+            />
+            <button class="btn">Rename</button>
+          </form>
+        </section>
+
+        <!-- UPLOAD -->
+        <section class="section">
+          <h3>Upload File</h3>
+          <form action="/folders/<%=folder.id%>/files" method="POST" enctype="multipart/form-data" class="inline-form">
+            <input type="file" name="file" required>
+            <button class="btn">Upload</button>
+          </form>
+        </section>
+
+        <!-- FILES -->
+        <section class="section">
+          <h3>Files</h3>
+
+          <% if (folder.files && folder.files.length > 0) { %>
+            <ul class="file-list">
+              <% folder.files.forEach((file) => { %>
+                <li>
+                  <a href="/files/<%= file.id %>">
+                    <%= file.filename %>
+                  </a>
+                  <span>
+                    <%= (file.size / 1000).toFixed(2) %> KB
+                  </span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="empty">No files yet.</p>
+          <% } %>
+        </section>
+
+      </div>
+
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

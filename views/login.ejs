@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title }) %>
+
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container">
+      <div class="card auth-card">
+
+        <%- include("partials/errors") %>
+
+        <h2>Welcome Back</h2>
+
+        <form action="/users/login" method="POST" class="auth-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="David"
+              name="username"
+              required
+              autofocus
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="xxxxxxx"
+              name="password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button type="submit" class="btn full">Log in</button>
+        </form>
+
+     <p class="auth-link">
+  Don't have an account?
+  <a href="/users/sign-up">Sign up</a>
+</p>
+
+      </div>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

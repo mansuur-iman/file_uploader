@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title: file.filename }) %>
+
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container">
+      <div class="card">
+        <h1><%= file.filename %></h1>
+
+        <p class="meta">
+          Size: <strong><%=(file.size / 1024).toFixed(2) %> KB</strong>
+        </p>
+
+        <p class="meta">
+          Uploaded: <%= file.createdAt.toLocaleString() %>
+        </p>
+
+        <div class="actions">
+          <form action="/files/<%=file.id%>/download" method="GET">
+            <button class="btn">Download</button>
+          </form>
+
+          <form action="/files/<%=file.id%>/delete" method="POST">
+            <button class="btn danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

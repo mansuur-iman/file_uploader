@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("partials/head", { title }) %>
+
+  <body>
+
+    <main class="container">
+      <div class="card">
+
+        <h1>📁 <%= folder.folderName %></h1>
+
+        <p class="meta">
+          This is a shared folder. You can view and download files only.
+        </p>
+
+        <section class="section">
+          <h3>Files</h3>
+
+          <% if (folder.files && folder.files.length > 0) { %>
+            <ul class="file-list">
+              <% folder.files.forEach((file) => { %>
+                <li>
+                  <a href="/files/<%= file.id %>" target="_blank">
+                    📄 <%= file.filename %>
+                  </a>
+
+                  <span class="meta">
+                    <%= (file.size / 1000).toFixed(2) %> KB
+                  </span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="empty">No files in this folder.</p>
+          <% } %>
+        </section>
+
+        <hr />
+
+        <p class="warning">
+          ⚠️ This link is public and may expire.
+        </p>
+
+      </div>
+    </main>
+
+  </body>
+</html>
